@@ -1,0 +1,8 @@
+[server]
+maxUploadSize = 20          # MB por ficheiro
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#F5A623"

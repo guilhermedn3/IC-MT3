@@ -1,0 +1,56 @@
+{
+  "model_file": "solarguard_efficientnetb0.keras",
+  "backbone": "EfficientNetB0",
+  "variant": "fine-tuning (últimas 40 camadas)",
+  "img_size": 224,
+  "input": "RGB, redimensionada para 224x224 (bilinear), píxeis em [0, 255] (normalização dentro do modelo)",
+  "classes": [
+    "Clean",
+    "Damage",
+    "Dusty",
+    "Shading-Obstruction",
+    "Snow-Covered"
+  ],
+  "head_config": {
+    "units": 128,
+    "dropout": 0.2,
+    "lr": 0.003162,
+    "batch_size": 16,
+    "l2": 0.001,
+    "activation": "relu"
+  },
+  "head_seed": 42,
+  "finetune": {
+    "n_unfreeze": 40,
+    "trainable_params": 2202133,
+    "lr": 1e-05,
+    "epochs_run": 19,
+    "best_epoch": 14,
+    "train_time_s": 238.9
+  },
+  "params": 4214184,
+  "val_metrics": {
+    "accuracy": 0.8624,
+    "recall_macro": 0.8691,
+    "specificity_macro": 0.9643,
+    "f1_macro": 0.8714,
+    "f1_weighted": 0.8611,
+    "auc_macro_ovr": 0.9666,
+    "precision_macro": 0.881
+  },
+  "test_metrics": {
+    "accuracy": 0.7909,
+    "recall_macro": 0.8037,
+    "specificity_macro": 0.946,
+    "f1_macro": 0.8074,
+    "f1_weighted": 0.7918,
+    "auc_macro_ovr": 0.964,
+    "precision_macro": 0.8277
+  },
+  "web_holdout": {
+    "web_holdout_accuracy": 0.8455882352941176,
+    "web_holdout_as_shading_obstruction": 0.07352941176470588
+  },
+  "confidence_threshold": 0.5,
+  "keras_version": "3.15.1"
+}

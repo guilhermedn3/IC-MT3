@@ -77,8 +77,9 @@ def show_result(image, name, probs, ms, classes, threshold):
                        f"limiar de {100 * threshold:.0f}%. A imagem pode ser ambígua ou não ser um painel solar.")
         st.caption(DESCRICOES.get(top, ""))
         df = pd.DataFrame({"classe": [classes[i] for i in order], "probabilidade (%)": 100 * probs[order]})
-        st.bar_chart(df, x="classe", y="probabilidade (%)", horizontal=True, sort=False, height=220)
-        st.dataframe(df.style.format({"probabilidade (%)": "{:.1f}"}), hide_index=True, width="stretch")
+        df = df[df["probabilidade (%)"].round(1) > 0]   # esconde as classes que dariam 0,0%
+        st.bar_chart(df, x="classe", y="probabilidade (%)", horizontal=True, sort=False,
+                     height=60 + 45 * len(df))          # altura ajustada ao n.º de barras
         st.caption(f"Tempo de inferência: {ms:.0f} ms")
     return dict(imagem=name, classe_prevista=top, confianca=round(100 * conf, 1),
                 **{c: round(100 * float(p), 1) for c, p in zip(classes, probs)})
